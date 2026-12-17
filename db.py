@@ -10,8 +10,6 @@ import numpy as np
 def init_db():
     connection = sqlite3.connect("squares.db")
     cursor = connection.cursor()
-    cursor.execute("DROP TABLE images")
-    cursor.execute("DROP TABLE squares")
     cursor.execute("CREATE TABLE IF NOT EXISTS images(id INTEGER PRIMARY KEY AUTOINCREMENT, filename TEXT, width INT, height INT)")
     cursor.execute("CREATE TABLE IF NOT EXISTS squares (image_id, row, col, red, green, blue)")
     connection.close()
