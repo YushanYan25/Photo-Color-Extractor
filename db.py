@@ -25,12 +25,33 @@ def save_image(filename, width, height, color_list):
     connection.commit()
     connection.close()
 
+def get_image(image_id):
+    connection = sqlite3.connect("squares.db")
+    cursor = connection.cursor()
+    image = cursor.execute("SELECT filename, width, height FROM images WHERE (id = ?)", [image_id]).fetchone()
+    connection.close()
+    return image 
+
 def get_id(filename):
     connection = sqlite3.connect("squares.db")
     cursor = connection.cursor()
     id = cursor.execute("SELECT id FROM images WHERE (filename = ?)", [filename]).fetchone()
     connection.close()
     return id 
+
+def load_images():
+    connection = sqlite3.connect("squares.db")
+    cursor = connection.cursor()
+    images = cursor.execute("SELECT filename, width, height FROM images").fetchall()
+    connection.close()
+    return images
+
+def load_squares(image_id):
+    connection = sqlite3.connect("squares.db")
+    cursor = connection.cursor()
+    color_list = cursor.execute("SELECT row, col, red, green, blue FROM squares WHERE (image_id = ?) ORDER BY row, col", [image_id]).fetchall()
+    connection.close()
+    return color_list
 
 def get_color(id, row, col):
     connection = sqlite3.connect("squares.db")
